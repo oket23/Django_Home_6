@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Рецензія на книгу</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .result-box { background-color: #eef9f1; padding: 15px; border: 1px solid #4caf50; border-radius: 5px; margin-top: 20px; }
+        .warning { color: #856404; background-color: #fff3cd; padding: 5px; border-radius: 3px; display: inline-block;}
+    </style>
+</head>
+<body>
+    <h2>Рецензія на книгу</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Опублікувати рецензію</button>
+    </form>
+
+    {% if data %}
+        <div class="result-box">
+            <h3>Рецензія від користувача <i>{{ data.nickname }}</i></h3>
+            <p><b>Рейтинг книги:</b> {{ data.rating }} / 100</p>
+            {% if data.has_spoilers %}
+                <p class="warning">Увага! Ця рецензія містить спойлери.</p>
+            {% endif %}
+            <p><b>Текст рецензії:</b></p>
+            <blockquote>{{ data.review_text }}</blockquote>
+        </div>
+    {% endif %}
+</body>
+</html>

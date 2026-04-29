@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Відгук про додаток</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .result-box { background-color: #f8f9fa; padding: 15px; border: 1px solid #dee2e6; border-radius: 5px; margin-top: 20px; }
+        .errorlist { color: red; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <h2>Залишити відгук про додаток</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Відправити відгук</button>
+    </form>
+
+    {% if data %}
+        <div class="result-box">
+            <h3>Ваш відгук успішно збережено:</h3>
+            <ul>
+                <li><b>Нік:</b> {{ data.nickname }}</li>
+                <li><b>Email:</b> {{ data.email }}</li>
+                <li><b>Оцінка:</b> {{ data.stars }} / 5</li>
+                <li><b>Досвід використання:</b><br> {{ data.description }}</li>
+            </ul>
+        </div>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Пошук людей</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .person-card { border: 1px solid #ccc; padding: 15px; margin-bottom: 10px; border-radius: 5px; background: #fafafa;}
+        .pagination { margin-top: 20px; font-weight: bold; }
+        .pagination a { padding: 5px 10px; text-decoration: none; border: 1px solid #007bff; color: #007bff; border-radius: 3px; }
+        .pagination a:hover { background-color: #007bff; color: white; }
+        .current { padding: 5px 10px; }
+    </style>
+</head>
+<body>
+    <h2>Пошук інформації про людину</h2>
+    <form method="GET">
+        {{ form.as_p }}
+        <button type="submit">Знайти</button>
+    </form>
+    <hr>
+
+    <h3>Результати пошуку:</h3>
+    {% if page_obj %}
+        {% for person in page_obj %}
+            <div class="person-card">
+                <h4>{{ person.full_name }} ({{ person.city }})</h4>
+                <p>{{ person.info }}</p>
+            </div>
+        {% endfor %}
+
+        <div class="pagination">
+            <span class="step-links">
+                {% if page_obj.has_previous %}
+                    <a href="?full_name={{ full_name_query }}&city={{ city_query }}&page=1">&laquo; перша</a>
+                    <a href="?full_name={{ full_name_query }}&city={{ city_query }}&page={{ page_obj.previous_page_number }}">попередня</a>
+                {% endif %}
+
+                <span class="current">
+                    Сторінка {{ page_obj.number }} з {{ page_obj.paginator.num_pages }}.
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?full_name={{ full_name_query }}&city={{ city_query }}&page={{ page_obj.next_page_number }}">наступна</a>
+                    <a href="?full_name={{ full_name_query }}&city={{ city_query }}&page={{ page_obj.paginator.num_pages }}">остання &raquo;</a>
+                {% endif %}
+            </span>
+        </div>
+    {% else %}
+        <p>На жаль, за вашим запитом нікого не знайдено.</p>
+    {% endif %}
+</body>
+</html>
